@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tronco común CECyT 16</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .image-container {
+            position: relative;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+        }
+
+        .image-container h1 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0;
+            color: rgb(100, 47, 65);
+            font-size: 50px;
+            margin: 0;
+            padding: 10px;
+           
+            transition: transform 1.5s ease, opacity 1.5s ease;
+
+ -webkit-text-stroke: 1px #ffffff; /* funciona en Chrome/Edge */
+    text-shadow: 
+        -1px -1px 0 #ffffff,
+         1px -1px 0 #ffffff,
+        -1px  1px 0 #ffffff,
+         1px  1px 0 #ffffff; 
+
+        }
+
+        .image-container:hover h1 {
+            transform: translate(-50%, -50%) scale(1.5);
+            opacity: 1;
+        }
+
+        .menu-container {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .menu-principal {
+            display: flex;
+            background-color: #72253c;
+            padding: 20px;
+            list-style: none;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .menu-principal li {
+            position: relative;
+            margin-right: 20px;
+            display: inline-block;
+            
+        }
+
+        .menu-principal a {
+            color: white;
+            text-decoration: none;
+            padding: 25px 15px;
+            font-size: 25px;
+            background-color: #72253c;
+            transition: transform 0.5s;
+        }
+
+        .menu-principal li:hover .menu-secundario {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;	
+        }
+
+        .menu-secundario {
+            visibility: hidden;
+            position: absolute;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            top: 100%;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s, transform 1s, visibility 1s;
+            transform: translateY(-10px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.808);
+            z-index: 10;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            justify-content: left;
+        }
+
+        .menu-secundario li {
+            margin: 0;
+        }
+
+        .menu-secundario a {
+            padding: 10px;
+            display: block;
+            color: #722;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            background-color: #ffffff;
+        }
+
+        .menu-secundario a:hover {
+            background-color: rgb(196, 191, 191);
+        }
+
+        .menu-terciario {
+            visibility: hidden;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            opacity: 0;
+            /* transiciones más rápidas para que el menú se oculte rápidamente */
+            transition: opacity 150ms ease, transform 150ms ease;
+            transform: translateY(-8px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.808);
+            z-index: 10;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .menu-terciario li {
+            margin: 0;
+        }
+        
+        .menu.terciario {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 150ms ease, transform 150ms ease;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .menu-secundario li:hover .menu-terciario {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos para el texto que va debajo del menú */
+        .introduccion {
+            text-align: justify;
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 0 20px;
+            line-height: 2;
+        }
+        @media (max-width: 1024px) {
+    .menu-principal {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    .menu-principal a {
+        font-size: 20px;
+        padding: 15px 10px;
+    }
+
+    .image-container h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-principal {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-principal li {
+        margin: 10px 0;
+    }
+
+    .menu-principal a {
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    .menu-secundario {
+        position: static;
+        box-shadow: none;
+        width: 100%;
+    }
+
+    .menu-secundario a {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .image-container h1 {
+        font-size: 32px;
+    }
+
+    .introduccion {
+        max-width: 90%;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-container h1 {
+        font-size: 25px;
+        padding: 5px;
+    }
+
+    .menu-principal a {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    .menu-secundario a {
+        font-size: 14px;
+    }
+
+    .introduccion {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Contenedor de la imagen con el título -->
+<div class="image-container">
+    <img src="IMG1.jpeg" alt="Imagen de Tronco común CECyT 16">
+    <h1>Tronco común</h1>
+</div>
+
+<!-- Contenedor del menú -->
+<div class="menu-container">
+    <!-- Menú principal -->
+    <ul class="menu-principal" role="menubar">
+        <li><a href="inicio.html">Inicio</a></li>
+        <li>
+            <a href="">Primer semestre</a>
+            <ul class="menu-secundario" role="menu">
+           <li>
+             <a href="">Inglés I▾ </a>
+            <ul class="menu-terciario" role="menu">
+                    <li><a href="A1.html">A1 </a></li>
+                    <li><a href="A2.html">A2 </a></li>
+                </ul>
+           </li>
+                    <li><a href="Algebra.html">Álgebra </a></li>
+                    <li><a href="HISTORIA I.Html">Historia I </a></li>
+                    <li><a href="Filosofia I.html">Filosofía I</a></li>
+                    <li><a href="Expresion I.html">Expresión Oral y Escrita I</a></li>
+                    <li><a href="OrientacionI.html">Orientación Juvenil y Profesional I</a></li>
+                    <li><a href="Desarrollo de habilidades del pensamiento.html">Desarrollo de Habilidades del Pensamiento</a></li>
+                    <li><a href="Desarrollo Personal.html">Desarrollo Personal</a></li>
+                    <li><a href="Computacion I.html">Computación I</a></li>
+                </ul>
+            </li>
+           <li>
+                <a href="">Segundo semestre</a>
+                <ul class="menu-secundario" role="menu">
+ <li>
+             <a href="">Inglés II ▾</a>
+            <ul class="menu-terciario" role="menu">
+                    <li><a href="(2)A1.html">A1 II</a></li>
+                    <li><a href="(2)A2.html">A2 II</a></li>
+                </ul>
+           </li>
+                    <li><a href="Trigonometria.html">Geometría y Trigonometría</a></li>
+                    <li><a href="HistoriaII.html">Historia II</a></li>
+                    <li><a href="FILOSOFIAII.html">Filosofía II</a></li>
+                    <li><a href="ExpresionoralII.html">Expresión Oral y Escrita II</a></li>
+                    <li><a href="OrientacionII.html">Orientación Juvenil y Profesional II</a></li>
+                    <li><a href="Computación II.html">Computación II</a></li>
+                    <li><a href="Biologia.html">Biología</a></li>
+                    <li><a href="Tecnicasdeinvestigaciondecampo.html">Técnicas de Investigación de Campo</a></li>
+                </ul>
+        </li>
+        <li><a href="Ligas cuestionarios.pdf.docx">Cuestionarios</a></li>
+    </ul>
+</div>
+</body>
+</html>
